@@ -8,6 +8,8 @@ import requests
 import whois
 from bs4 import BeautifulSoup
 import subprocess
+import view
+
 universal_paths = [
     'index.html', 'index.htm', 'index.php', 'index.asp', 'index.aspx',
     'index.jsp', 'index.js', 'index.cgi', 'index.pl', 'index.py',
@@ -328,7 +330,7 @@ def sql_search():
 def maigret_search():
     name= input("input name a search: ")
     maigret_exe_patch = r"Maigret.exe"
-    subprocess.run([maigret_exe_patch,'scan -n', name])
+    subprocess.run([maigret_exe_patch, name])
 def nmap_search():
     ip= input('Enter a ip address: ')
     ports= input('Enter a ports to scan: ')
@@ -455,24 +457,13 @@ def ssh_connect_using_password():
         print(f"[!] SSH ошибка: {e}")
     except Exception as e:
         print(f"[!] Ошибка: {e}")
-def draw_watermark():
-    art = """
-  ▄▄▄    ▄▄     ▄▄▄▄▄▄▄   ▄▄▄▄   ▄▄▄▄   ▄▄▄▄▄▄▄   ▄▄▄▄▄       ▄▄▄▄▄ ▄▄▄▄▄▄▄▄▄▄▄
-▄▀▒▓█▄▄▄▀▓▒▀▄ ▄▀▒▓███▓▒▀▄ █▒▓▒▀▄ █▒▓█ ▄▀▒▓███▓▒▀▄ █▒▓██       █ ▒▓█ █░▒▓█████▒░
-█░▒░▀▄█▓██▒░░ █░▒░▄▀▀▄▒░░ █░▒▓▒░▀█░▒░ █░▒░▄▀▀▄▒░░ █░▒░█       █░▒░█ ▀▀▀█░▒░▄▀▀▀
-█░▒░██▀▀██░░▒ █░▒░█  █░░▒ █░▒▒▒▒▒▒▒░▒ █░▒░█  █░░▒ █░▒▒█       █░▒░█    █░▒▒█   
-█ ░ █    █░ ▓ █ ░ ▀▄▄▀░ ▓ █ ░ █▄ ░░ ▓ █ ░ ▀▄▄▀░ ▓ █ ░ █▄▄▄▄▄▄ ▄ ░ █    █ ░ █   
-█ ■·█    █  █ ▀▄■·-    ▄▀ █■·-░ ▀▄  █ ▀▄■·-    ▄▀ █■·-      ▒ █■·-░    █■·-█   
-▀▀▀▀▀    ▀▀▀▀   ▀▀▀▀▀▀▀   ▀▀▀▀▀   ▀▀▀   ▀▀▀▀▀▀▀   ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀    ▀▀▀▀▀   
-     BY Ymisret<3
-     """
-    print(colorama.Fore.MAGENTA + art + colorama.Style.RESET_ALL)
+@view.bannerMonolit
 def draw_menu():
     main_menu = points_names['MainMenu']
     current_point = 0
 
     while True:
-        draw_watermark()
+
 
         for idx, item in main_menu.items():
             print(f'({idx}) {item["name"]}')

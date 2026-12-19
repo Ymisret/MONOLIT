@@ -460,7 +460,6 @@ def ssh_connect_using_password():
 @view.bannerMonolit
 def draw_menu():
     main_menu = points_names['MainMenu']
-    current_point = 0
 
     while True:
 

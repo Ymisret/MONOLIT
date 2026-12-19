@@ -1,6 +1,6 @@
 import colorama
 
-
+colorama.init()
 def bannerMonolit(outdef):
     art = '''
       ▄▄▄    ▄▄     ▄▄▄▄▄▄▄   ▄▄▄▄   ▄▄▄▄   ▄▄▄▄▄▄▄   ▄▄▄▄▄       ▄▄▄▄▄ ▄▄▄▄▄▄▄▄▄▄▄
@@ -33,3 +33,18 @@ def ask_site():
     site = input('Enter a site: ').strip()
     return site
 
+def ask_name():
+    name = input('Enter a name: ').strip()
+    return name
+
+def ask_ip():
+    ip = input('Enter a ip address: ').strip()
+    return ip
+
+def ask_port():
+    port = input('Enter a port: ').strip()
+    return port
+
+def ask_argument():
+    argument = input('Enter a argument: ').strip()
+    return argument

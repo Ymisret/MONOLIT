@@ -14,8 +14,9 @@ def bannerMonolit(outdef):
      BY Ymisret <3
     '''
         print(colorama.Fore.MAGENTA + art + colorama.Style.RESET_ALL)
-        return outdef
-    return banner
+    banner()
+    return outdef
+
 
 def show_choices():
     print(f'''
@@ -67,4 +68,8 @@ def ask_number():
 
 def ask_choice():
     choice = input("Enter your choice: ").strip()
+    try:
+        choice = int(choice)
+    except ValueError:
+        print("Please enter a valid number")
     return choice

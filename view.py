@@ -2,7 +2,8 @@ import colorama
 
 colorama.init()
 def bannerMonolit(outdef):
-    art = '''
+    def banner():
+        art = '''
       ▄▄▄    ▄▄     ▄▄▄▄▄▄▄   ▄▄▄▄   ▄▄▄▄   ▄▄▄▄▄▄▄   ▄▄▄▄▄       ▄▄▄▄▄ ▄▄▄▄▄▄▄▄▄▄▄
     ▄▀▒▓█▄▄▄▀▓▒▀▄ ▄▀▒▓███▓▒▀▄ █▒▓▒▀▄ █▒▓█ ▄▀▒▓███▓▒▀▄ █▒▓██       █ ▒▓█ █░▒▓█████▒░
     █░▒░▀▄█▓██▒░░ █░▒░▄▀▀▄▒░░ █░▒▓▒░▀█░▒░ █░▒░▄▀▀▄▒░░ █░▒░█       █░▒░█ ▀▀▀█░▒░▄▀▀▀
@@ -12,8 +13,9 @@ def bannerMonolit(outdef):
     ▀▀▀▀▀    ▀▀▀▀   ▀▀▀▀▀▀▀   ▀▀▀▀▀   ▀▀▀   ▀▀▀▀▀▀▀   ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀    ▀▀▀▀▀   
      BY Ymisret <3
     '''
-    print(colorama.Fore.MAGENTA + art + colorama.Style.RESET_ALL)
-    return outdef
+        print(colorama.Fore.MAGENTA + art + colorama.Style.RESET_ALL)
+        return outdef
+    return banner
 
 def show_choices():
     print(f'''
@@ -43,8 +45,26 @@ def ask_ip():
 
 def ask_port():
     port = input('Enter a port: ').strip()
+    if port == '' or port == ' ' or port == None:
+        port = 22
     return port
 
 def ask_argument():
     argument = input('Enter a argument: ').strip()
     return argument
+
+def ask_login():
+    login = input('Enter a login ssh: ').strip()
+    return login
+
+def ask_password():
+    password = input('Enter a password ssh: ').strip()
+    return password
+
+def ask_number():
+    number = input('Enter a phone number (E.164 format, e.g. +79991234567): ').strip()
+    return number
+
+def ask_choice():
+    choice = input("Enter your choice: ").strip()
+    return choice

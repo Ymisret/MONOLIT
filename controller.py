@@ -13,7 +13,7 @@ def main():
             start_scans.nmap_search_start(ip=ip,ports=port,argument=argument)
         elif choice == 2:
             ip = view.ask_ip()
-            start_scans.sql_search_start(ip=ip)
+            start_scans.sql_search_start(url=ip)
         elif choice == 3:
             url = view.ask_site()
             start_scans.xss_search_start(url=url)
